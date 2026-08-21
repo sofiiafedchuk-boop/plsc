@@ -1,0 +1,1733 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1, viewport-fit=cover"
+  >
+
+  <meta name="theme-color" content="#153ce8">
+
+  <title>Soccer Europe</title>
+
+  <style>
+    :root {
+      --blue1: #1233d7;
+      --blue2: #1549ff;
+      --blue3: #0e2cae;
+
+      --green: #43f67a;
+      --green2: #25dd65;
+
+      --card: rgba(59, 78, 138, .72);
+      --card-selected: rgba(42, 130, 105, .82);
+
+      --white: #ffffff;
+
+      font-family:
+        Inter,
+        ui-rounded,
+        "SF Pro Display",
+        "SF Pro Text",
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+
+      margin: 0;
+
+      overflow: hidden;
+    }
+
+    body {
+      position: fixed;
+      inset: 0;
+
+      background: #0b228f;
+
+      color: white;
+
+      -webkit-font-smoothing: antialiased;
+      user-select: none;
+    }
+
+    button {
+      border: 0;
+      padding: 0;
+
+      font: inherit;
+      color: inherit;
+
+      background: none;
+
+      cursor: pointer;
+
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    img {
+      display: block;
+
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    /* APP */
+
+    .app {
+      position: relative;
+
+      width: min(100%, 430px);
+      height: 100dvh;
+
+      margin: 0 auto;
+
+      overflow: hidden;
+
+      isolation: isolate;
+
+      background:
+        radial-gradient(
+          circle at 10% 8%,
+          rgba(66, 121, 255, .6),
+          transparent 31%
+        ),
+
+        radial-gradient(
+          circle at 90% 45%,
+          rgba(28, 89, 255, .48),
+          transparent 39%
+        ),
+
+        radial-gradient(
+          circle at 15% 90%,
+          rgba(33, 67, 210, .6),
+          transparent 36%
+        ),
+
+        linear-gradient(
+          160deg,
+          #1839d8 0%,
+          #113cf2 43%,
+          #1146f8 66%,
+          #102cb8 100%
+        );
+    }
+
+    .app::before {
+      content: "";
+
+      position: absolute;
+
+      inset: 0;
+
+      z-index: -2;
+
+      opacity: .16;
+
+      pointer-events: none;
+
+      background-image:
+        radial-gradient(
+          rgba(255,255,255,.28) .7px,
+          transparent .8px
+        );
+
+      background-size: 5px 5px;
+    }
+
+    .app::after {
+      content: "";
+
+      position: absolute;
+
+      z-index: -1;
+
+      width: 280px;
+      height: 280px;
+
+      right: -170px;
+      top: 180px;
+
+      border-radius: 50%;
+
+      background:
+        rgba(40, 99, 255, .34);
+
+      filter: blur(60px);
+    }
+
+    @media (min-width:520px) {
+      body {
+        background: #091b73;
+      }
+
+      .app {
+        height: calc(100dvh - 28px);
+
+        margin-top: 14px;
+
+        border-radius: 34px;
+
+        box-shadow:
+          0 35px 90px
+          rgba(0,0,0,.4);
+      }
+    }
+
+    /* CONTENT */
+
+    .content {
+      position: relative;
+
+      z-index: 2;
+
+      width: 100%;
+      height: 100%;
+
+      overflow-y: auto;
+      overflow-x: hidden;
+
+      padding:
+        calc(21px + env(safe-area-inset-top))
+        15px
+        calc(28px + env(safe-area-inset-bottom));
+
+      scrollbar-width: none;
+
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .content::-webkit-scrollbar {
+      display: none;
+    }
+
+    /* HEADER */
+
+    .header {
+      margin-bottom: 16px;
+
+      text-align: center;
+    }
+
+    .title {
+      margin: 0;
+
+      color: #51f07a;
+
+      font-size: 24px;
+      font-weight: 950;
+
+      letter-spacing: -.045em;
+
+      text-transform: uppercase;
+
+      text-shadow:
+        0 2px 12px
+        rgba(33,255,110,.18);
+    }
+
+    /* SECTION */
+
+    .section {
+      margin-bottom: 19px;
+    }
+
+    .section-title {
+      margin-bottom: 10px;
+
+      text-align: center;
+
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    /* CLUBS */
+
+    .clubs {
+      display: grid;
+
+      grid-template-columns:
+        repeat(2, 1fr);
+
+      gap: 10px;
+    }
+
+    .club-card {
+      position: relative;
+
+      height: 105px;
+
+      padding:
+        8px
+        8px
+        7px;
+
+      display: flex;
+      flex-direction: column;
+
+      align-items: center;
+      justify-content: center;
+
+      gap: 5px;
+
+      overflow: hidden;
+
+      border-radius: 12px;
+
+      background:
+        linear-gradient(
+          145deg,
+          rgba(68, 83, 136, .82),
+          rgba(50, 68, 127, .72)
+        );
+
+      border:
+        2px solid
+        rgba(255,255,255,.03);
+
+      box-shadow:
+        0 7px 16px
+        rgba(5,17,72,.16);
+
+      transition:
+        transform .16s ease,
+        border-color .2s ease,
+        background .2s ease,
+        box-shadow .2s ease;
+    }
+
+    .club-card:active {
+      transform: scale(.96);
+    }
+
+    .club-card.selected {
+      border-color:
+        #43f67a;
+
+      background:
+        linear-gradient(
+          145deg,
+          rgba(42,139,106,.82),
+          rgba(48,88,130,.72)
+        );
+
+      box-shadow:
+        0 0 0 2px
+        rgba(67,246,122,.13),
+        0 7px 16px
+        rgba(5,17,72,.17);
+    }
+
+    .club-logo-wrap {
+      width: 66px;
+      height: 62px;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .club-logo {
+      max-width: 62px;
+      max-height: 58px;
+
+      object-fit: contain;
+
+      filter:
+        drop-shadow(
+          0 3px 3px
+          rgba(0,0,0,.14)
+        );
+    }
+
+    .club-fallback {
+      display: none;
+
+      width: 52px;
+      height: 52px;
+
+      place-items: center;
+
+      border-radius: 50%;
+
+      background:
+        rgba(255,255,255,.13);
+
+      font-size: 13px;
+      font-weight: 900;
+    }
+
+    .club-name {
+      overflow: hidden;
+
+      max-width: 100%;
+
+      text-overflow: ellipsis;
+      white-space: nowrap;
+
+      color:
+        rgba(255,255,255,.95);
+
+      font-size: 10px;
+      font-weight: 650;
+    }
+
+    /* NUMBER */
+
+    .number-preview {
+      width: 102px;
+      height: 103px;
+
+      margin:
+        0
+        auto
+        12px;
+
+      display: grid;
+      place-items: center;
+
+      border-radius: 22px;
+
+      background:
+        linear-gradient(
+          155deg,
+          #1766ed,
+          #1057df
+        );
+
+      box-shadow:
+        inset
+        0 1px 0
+        rgba(255,255,255,.08),
+        0 9px 20px
+        rgba(5,24,120,.2);
+
+      font-size: 31px;
+      font-weight: 900;
+
+      transition:
+        transform .25s ease;
+    }
+
+    .number-preview.bump {
+      animation:
+        numberBump
+        .3s ease;
+    }
+
+    @keyframes numberBump {
+      0% {
+        transform: scale(.92);
+      }
+
+      60% {
+        transform: scale(1.08);
+      }
+
+      100% {
+        transform: scale(1);
+      }
+    }
+
+    .number-options {
+      display: grid;
+
+      grid-template-columns:
+        repeat(4, 1fr);
+
+      gap: 7px;
+    }
+
+    .number-button {
+      height: 39px;
+
+      display: grid;
+      place-items: center;
+
+      border-radius: 8px;
+
+      color:
+        rgba(255,255,255,.87);
+
+      background:
+        rgba(95,119,172,.72);
+
+      border:
+        1px solid
+        rgba(255,255,255,.03);
+
+      font-size: 11px;
+      font-weight: 750;
+
+      transition:
+        transform .15s ease,
+        background .2s ease;
+    }
+
+    .number-button:active {
+      transform: scale(.93);
+    }
+
+    .number-button.selected {
+      background:
+        rgba(118,139,189,.96);
+
+      color: white;
+
+      box-shadow:
+        0 0 0 2px
+        rgba(255,255,255,.08);
+    }
+
+    /* FIELD */
+
+    .field {
+      position: relative;
+
+      width: 100%;
+
+      aspect-ratio: 1.55 / 1;
+
+      overflow: hidden;
+
+      border-radius: 18px;
+
+      background:
+        linear-gradient(
+          155deg,
+          #48ed68,
+          #3ce763
+        );
+
+      border:
+        1px solid
+        rgba(255,255,255,.28);
+
+      box-shadow:
+        inset
+        0 1px 0
+        rgba(255,255,255,.18),
+        0 9px 22px
+        rgba(6,38,123,.2);
+    }
+
+    .field::before {
+      content: "";
+
+      position: absolute;
+
+      inset: 11px;
+
+      border:
+        2px solid
+        rgba(255,255,255,.68);
+
+      border-radius: 4px;
+    }
+
+    .field::after {
+      content: "";
+
+      position: absolute;
+
+      left: 50%;
+      top: 11px;
+      bottom: 11px;
+
+      width: 2px;
+
+      transform:
+        translateX(-50%);
+
+      background:
+        rgba(255,255,255,.64);
+    }
+
+    .center-circle {
+      position: absolute;
+
+      z-index: 2;
+
+      left: 50%;
+      top: 50%;
+
+      width: 57px;
+      height: 57px;
+
+      transform:
+        translate(-50%,-50%);
+
+      border:
+        2px solid
+        rgba(255,255,255,.72);
+
+      border-radius: 50%;
+    }
+
+    .center-dot {
+      position: absolute;
+
+      left: 50%;
+      top: 50%;
+
+      width: 5px;
+      height: 5px;
+
+      transform:
+        translate(-50%,-50%);
+
+      border-radius: 50%;
+
+      background: white;
+    }
+
+    .position {
+      position: absolute;
+
+      z-index: 5;
+
+      width: 30px;
+      height: 30px;
+
+      display: grid;
+      place-items: center;
+
+      transform:
+        translate(-50%,-50%);
+
+      border-radius: 50%;
+
+      color: white;
+
+      background:
+        #2461ef;
+
+      border:
+        2px solid
+        rgba(255,255,255,.85);
+
+      box-shadow:
+        0 3px 8px
+        rgba(13,47,152,.23);
+
+      font-size: 7px;
+      font-weight: 850;
+
+      transition:
+        transform .16s ease,
+        background .2s ease,
+        box-shadow .2s ease;
+    }
+
+    .position:active {
+      transform:
+        translate(-50%,-50%)
+        scale(.88);
+    }
+
+    .position.selected {
+      background:
+        #ef4057;
+
+      box-shadow:
+        0 0 0 5px
+        rgba(239,64,87,.17),
+        0 3px 8px
+        rgba(13,47,152,.23);
+    }
+
+    .p-lw {
+      left: 28%;
+      top: 24%;
+    }
+
+    .p-st {
+      left: 50%;
+      top: 19%;
+    }
+
+    .p-rw {
+      left: 72%;
+      top: 24%;
+    }
+
+    .p-lcm {
+      left: 28%;
+      top: 50%;
+    }
+
+    .p-cm {
+      left: 50%;
+      top: 50%;
+    }
+
+    .p-rcm {
+      left: 72%;
+      top: 50%;
+    }
+
+    .p-lb {
+      left: 18%;
+      top: 76%;
+    }
+
+    .p-lcb {
+      left: 40%;
+      top: 73%;
+    }
+
+    .p-rcb {
+      left: 61%;
+      top: 73%;
+    }
+
+    .p-rb {
+      left: 82%;
+      top: 76%;
+    }
+
+    .p-gk {
+      left: 50%;
+      top: 89%;
+    }
+
+    /* CTA */
+
+    .cta {
+      width: 100%;
+      height: 55px;
+
+      margin-top: 13px;
+
+      border-radius: 9px;
+
+      color: white;
+
+      background:
+        linear-gradient(
+          135deg,
+          #48f57c,
+          #31e96c
+        );
+
+      box-shadow:
+        0 8px 19px
+        rgba(22,232,102,.2);
+
+      font-size: 14px;
+      font-weight: 750;
+
+      text-transform: uppercase;
+
+      transition:
+        transform .15s ease;
+    }
+
+    .cta:active {
+      transform: scale(.98);
+    }
+
+    .cta.shake {
+      animation:
+        shake
+        .38s ease;
+    }
+
+    @keyframes shake {
+      0%,
+      100% {
+        transform: translateX(0);
+      }
+
+      25% {
+        transform: translateX(-7px);
+      }
+
+      50% {
+        transform: translateX(7px);
+      }
+
+      75% {
+        transform: translateX(-4px);
+      }
+    }
+
+    /* SUMMARY */
+
+    .summary {
+      margin-top: 12px;
+
+      display: grid;
+
+      grid-template-columns:
+        repeat(3,1fr);
+
+      gap: 6px;
+    }
+
+    .summary-box {
+      min-width: 0;
+
+      padding:
+        8px
+        5px;
+
+      border-radius: 8px;
+
+      text-align: center;
+
+      background:
+        rgba(24,49,151,.43);
+
+      border:
+        1px solid
+        rgba(255,255,255,.05);
+    }
+
+    .summary-label {
+      color:
+        rgba(255,255,255,.45);
+
+      font-size: 7px;
+      font-weight: 700;
+
+      text-transform: uppercase;
+
+      letter-spacing: .07em;
+    }
+
+    .summary-value {
+      margin-top: 3px;
+
+      overflow: hidden;
+
+      text-overflow: ellipsis;
+      white-space: nowrap;
+
+      font-size: 9px;
+      font-weight: 750;
+    }
+
+    /* SUCCESS SCREEN */
+
+    .success {
+      position: absolute;
+
+      z-index: 100;
+
+      inset: 0;
+
+      opacity: 0;
+      visibility: hidden;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      background:
+        radial-gradient(
+          circle at 20% 8%,
+          rgba(60,110,255,.42),
+          transparent 33%
+        ),
+
+        linear-gradient(
+          155deg,
+          #1638d4,
+          #103ef0 55%,
+          #0c2cb1
+        );
+
+      transition:
+        opacity .32s ease,
+        visibility .32s ease;
+    }
+
+    .success.visible {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .check-wrap {
+      position: relative;
+
+      width: 100px;
+      height: 100px;
+
+      display: grid;
+      place-items: center;
+
+      transform:
+        scale(.35);
+
+      opacity: 0;
+
+      border-radius: 50%;
+
+      background:
+        linear-gradient(
+          145deg,
+          #56f787,
+          #37e66c
+        );
+
+      box-shadow:
+        0 0 0 10px
+        rgba(67,246,122,.08),
+
+        0 15px 30px
+        rgba(11,47,166,.28);
+    }
+
+    .success.visible
+    .check-wrap {
+      animation:
+        checkPop
+        .62s
+        cubic-bezier(.18,1.4,.25,1)
+        forwards;
+    }
+
+    @keyframes checkPop {
+      0% {
+        opacity: 0;
+
+        transform:
+          scale(.25)
+          rotate(-14deg);
+      }
+
+      65% {
+        opacity: 1;
+
+        transform:
+          scale(1.12)
+          rotate(2deg);
+      }
+
+      100% {
+        opacity: 1;
+
+        transform:
+          scale(1)
+          rotate(0deg);
+      }
+    }
+
+    .check {
+      width: 45px;
+      height: 26px;
+
+      border-left:
+        8px solid white;
+
+      border-bottom:
+        8px solid white;
+
+      transform:
+        translateY(-6px)
+        rotate(-45deg);
+
+      border-radius: 2px;
+    }
+
+    /* SMALL SCREENS */
+
+    @media (max-height:720px) {
+      .content {
+        padding-top:
+          calc(
+            12px +
+            env(safe-area-inset-top)
+          );
+      }
+
+      .header {
+        margin-bottom: 11px;
+      }
+
+      .title {
+        font-size: 20px;
+      }
+
+      .section {
+        margin-bottom: 14px;
+      }
+
+      .club-card {
+        height: 92px;
+      }
+
+      .club-logo-wrap {
+        height: 52px;
+      }
+
+      .club-logo {
+        max-width: 53px;
+        max-height: 49px;
+      }
+
+      .number-preview {
+        width: 88px;
+        height: 88px;
+
+        margin-bottom: 9px;
+      }
+
+      .field {
+        aspect-ratio: 1.7 / 1;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div
+    class="app"
+    id="app"
+  >
+
+    <main
+      class="content"
+      id="content"
+    >
+
+      <header class="header">
+
+        <h1 class="title">
+          Play Soccer in Europe
+        </h1>
+
+      </header>
+
+      <!-- CLUBS -->
+
+      <section
+        class="section"
+        id="clubSection"
+      >
+
+        <div class="section-title">
+          Choose Your Club
+        </div>
+
+        <div
+          class="clubs"
+          id="clubList"
+        ></div>
+
+      </section>
+
+      <!-- NUMBER -->
+
+      <section
+        class="section"
+        id="numberSection"
+      >
+
+        <div class="section-title">
+          Choose Your Number
+        </div>
+
+        <div
+          class="number-preview"
+          id="numberPreview"
+        >
+          10
+        </div>
+
+        <div
+          class="number-options"
+          id="numberOptions"
+        ></div>
+
+      </section>
+
+      <!-- POSITION -->
+
+      <section
+        class="section"
+        id="positionSection"
+      >
+
+        <div class="section-title">
+          Choose Your Position
+        </div>
+
+        <div class="field">
+
+          <div class="center-circle">
+
+            <div class="center-dot"></div>
+
+          </div>
+
+          <button
+            class="position p-lw"
+            data-position="LW"
+            type="button"
+          >
+            LW
+          </button>
+
+          <button
+            class="position p-st"
+            data-position="ST"
+            type="button"
+          >
+            ST
+          </button>
+
+          <button
+            class="position p-rw"
+            data-position="RW"
+            type="button"
+          >
+            RW
+          </button>
+
+          <button
+            class="position p-lcm"
+            data-position="LM"
+            type="button"
+          >
+            CM
+          </button>
+
+          <button
+            class="position p-cm"
+            data-position="CM"
+            type="button"
+          >
+            CM
+          </button>
+
+          <button
+            class="position p-rcm"
+            data-position="RM"
+            type="button"
+          >
+            CM
+          </button>
+
+          <button
+            class="position p-lb"
+            data-position="LB"
+            type="button"
+          >
+            LB
+          </button>
+
+          <button
+            class="position p-lcb"
+            data-position="LCB"
+            type="button"
+          >
+            CB
+          </button>
+
+          <button
+            class="position p-rcb"
+            data-position="RCB"
+            type="button"
+          >
+            CB
+          </button>
+
+          <button
+            class="position p-rb"
+            data-position="RB"
+            type="button"
+          >
+            RB
+          </button>
+
+          <button
+            class="position p-gk"
+            data-position="GK"
+            type="button"
+          >
+            GK
+          </button>
+
+        </div>
+
+        <button
+          class="cta"
+          id="cta"
+          type="button"
+        >
+          Get Insights
+        </button>
+
+        <div class="summary">
+
+          <div class="summary-box">
+
+            <div class="summary-label">
+              Club
+            </div>
+
+            <div
+              class="summary-value"
+              id="summaryClub"
+            >
+              —
+            </div>
+
+          </div>
+
+          <div class="summary-box">
+
+            <div class="summary-label">
+              Number
+            </div>
+
+            <div
+              class="summary-value"
+              id="summaryNumber"
+            >
+              10
+            </div>
+
+          </div>
+
+          <div class="summary-box">
+
+            <div class="summary-label">
+              Position
+            </div>
+
+            <div
+              class="summary-value"
+              id="summaryPosition"
+            >
+              —
+            </div>
+
+          </div>
+
+        </div>
+
+      </section>
+
+    </main>
+
+    <!-- SUCCESS -->
+
+    <div
+      class="success"
+      id="success"
+    >
+
+      <div class="check-wrap">
+
+        <div class="check"></div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <script>
+
+    function filePath(
+      filename
+    ) {
+
+      return (
+        "https://commons.wikimedia.org/wiki/Special:FilePath/" +
+        encodeURIComponent(
+          filename
+        )
+      );
+    }
+
+    const clubs = [
+
+      {
+        id:
+          "real",
+
+        name:
+          "Real Madrid",
+
+        short:
+          "RM",
+
+        logo:
+          "https://upload.wikimedia.org/wikipedia/en/5/56/Real_Madrid_CF.svg"
+      },
+
+      {
+        id:
+          "barcelona",
+
+        name:
+          "Barcelona",
+
+        short:
+          "FCB",
+
+        logo:
+          "https://upload.wikimedia.org/wikipedia/en/4/47/FC_Barcelona_%28crest%29.svg"
+      },
+
+      {
+        id:
+          "inter",
+
+        name:
+          "Inter Milan",
+
+        short:
+          "INT",
+
+        logo:
+          filePath(
+            "FC Internazionale Milano 2021.svg"
+          )
+      },
+
+      {
+        id:
+          "psg",
+
+        name:
+          "PSG",
+
+        short:
+          "PSG",
+
+        logo:
+          filePath(
+            "Paris Saint-Germain F.C. logo (free version).svg"
+          )
+      },
+
+      {
+        id:
+          "city",
+
+        name:
+          "Man City",
+
+        short:
+          "MCI",
+
+        logo:
+          "https://upload.wikimedia.org/wikipedia/en/e/eb/Manchester_City_FC_badge.svg"
+      },
+
+      {
+        id:
+          "ajax",
+
+        name:
+          "Ajax",
+
+        short:
+          "AFC",
+
+        logo:
+          filePath(
+            "Logo AFC Ajax (1928-1991, 2025-).svg"
+          )
+      }
+
+    ];
+
+    const numbers = [
+      7,
+      10,
+      11,
+      9
+    ];
+
+    const state = {
+
+      club:
+        null,
+
+      number:
+        10,
+
+      position:
+        null
+
+    };
+
+    const $ =
+      selector =>
+        document.querySelector(
+          selector
+        );
+
+    const clubList =
+      $("#clubList");
+
+    const numberOptions =
+      $("#numberOptions");
+
+    const numberPreview =
+      $("#numberPreview");
+
+    const summaryClub =
+      $("#summaryClub");
+
+    const summaryNumber =
+      $("#summaryNumber");
+
+    const summaryPosition =
+      $("#summaryPosition");
+
+    const content =
+      $("#content");
+
+    const cta =
+      $("#cta");
+
+    const success =
+      $("#success");
+
+    /* CLUBS */
+
+    function renderClubs() {
+
+      clubList.innerHTML =
+        "";
+
+      clubs.forEach(
+        club => {
+
+          const selected =
+            state.club ===
+            club.id;
+
+          const button =
+            document.createElement(
+              "button"
+            );
+
+          button.type =
+            "button";
+
+          button.className =
+            "club-card" +
+            (
+              selected
+                ? " selected"
+                : ""
+            );
+
+          button.innerHTML =
+            `
+              <div class="club-logo-wrap">
+
+                <img
+                  class="club-logo"
+                  src="${club.logo}"
+                  alt="${club.name}"
+                  draggable="false"
+                >
+
+                <div class="club-fallback">
+                  ${club.short}
+                </div>
+
+              </div>
+
+              <div class="club-name">
+                ${club.name}
+              </div>
+            `;
+
+          const img =
+            button.querySelector(
+              ".club-logo"
+            );
+
+          const fallback =
+            button.querySelector(
+              ".club-fallback"
+            );
+
+          img.addEventListener(
+            "error",
+            () => {
+
+              img.style.display =
+                "none";
+
+              fallback.style.display =
+                "grid";
+            },
+            {
+              once:
+                true
+            }
+          );
+
+          button.addEventListener(
+            "click",
+            () => {
+
+              state.club =
+                club.id;
+
+              renderClubs();
+
+              updateSummary();
+            }
+          );
+
+          clubList.appendChild(
+            button
+          );
+        }
+      );
+    }
+
+    /* NUMBERS */
+
+    function renderNumbers() {
+
+      numberOptions.innerHTML =
+        "";
+
+      numbers.forEach(
+        number => {
+
+          const button =
+            document.createElement(
+              "button"
+            );
+
+          button.type =
+            "button";
+
+          button.className =
+            "number-button" +
+            (
+              state.number ===
+              number
+                ? " selected"
+                : ""
+            );
+
+          button.textContent =
+            number;
+
+          button.addEventListener(
+            "click",
+            () => {
+
+              state.number =
+                number;
+
+              numberPreview.textContent =
+                number;
+
+              numberPreview.classList.remove(
+                "bump"
+              );
+
+              void numberPreview.offsetWidth;
+
+              numberPreview.classList.add(
+                "bump"
+              );
+
+              renderNumbers();
+
+              updateSummary();
+            }
+          );
+
+          numberOptions.appendChild(
+            button
+          );
+        }
+      );
+    }
+
+    /* POSITIONS */
+
+    document
+      .querySelectorAll(
+        ".position"
+      )
+      .forEach(
+        button => {
+
+          button.addEventListener(
+            "click",
+            () => {
+
+              state.position =
+                button.dataset.position;
+
+              document
+                .querySelectorAll(
+                  ".position"
+                )
+                .forEach(
+                  item => {
+
+                    item.classList.remove(
+                      "selected"
+                    );
+                  }
+                );
+
+              button.classList.add(
+                "selected"
+              );
+
+              updateSummary();
+            }
+          );
+        }
+      );
+
+    /* SUMMARY */
+
+    function updateSummary() {
+
+      const club =
+        clubs.find(
+          item =>
+            item.id ===
+            state.club
+        );
+
+      summaryClub.textContent =
+        club
+          ? club.name
+          : "—";
+
+      summaryNumber.textContent =
+        state.number;
+
+      summaryPosition.textContent =
+        state.position ||
+        "—";
+    }
+
+    /* CTA */
+
+    cta.addEventListener(
+      "click",
+      () => {
+
+        if (
+          !state.club
+        ) {
+
+          scrollToSection(
+            "#clubSection"
+          );
+
+          shakeButton();
+
+          return;
+        }
+
+        if (
+          !state.position
+        ) {
+
+          scrollToSection(
+            "#positionSection"
+          );
+
+          shakeButton();
+
+          return;
+        }
+
+        showSuccess();
+      }
+    );
+
+    function shakeButton() {
+
+      cta.classList.remove(
+        "shake"
+      );
+
+      void cta.offsetWidth;
+
+      cta.classList.add(
+        "shake"
+      );
+    }
+
+    function scrollToSection(
+      selector
+    ) {
+
+      const section =
+        document.querySelector(
+          selector
+        );
+
+      content.scrollTo({
+
+        top:
+          section.offsetTop -
+          12,
+
+        behavior:
+          "smooth"
+
+      });
+    }
+
+    /* SUCCESS */
+
+    function showSuccess() {
+
+      success.classList.add(
+        "visible"
+      );
+
+      window.setTimeout(
+        () => {
+
+          success.classList.remove(
+            "visible"
+          );
+
+        },
+        2200
+      );
+    }
+
+    /* START */
+
+    renderClubs();
+
+    renderNumbers();
+
+    updateSummary();
+
+  </script>
+
+</body>
+</html>
